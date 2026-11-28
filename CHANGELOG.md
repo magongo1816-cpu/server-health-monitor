@@ -16,4 +16,4 @@ First public release.
 - Dockerfile, docker-compose and systemd examples; deploy notes for a free-tier VM
 - Scheduled GitHub Actions uptime check of the other portfolio projects
 
-[1.0.0]: https://github.com/OWNER/server-health-monitor/releases/tag/v1.0.0
+[1.0.0]: https://github.com/magongo1816-cpu/server-health-monitor/releases/tag/v1.0.0

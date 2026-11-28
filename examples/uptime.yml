@@ -1,20 +1,22 @@
-# Checked by .github/workflows/uptime.yml every 30 minutes. Replace OWNER and the app names with your real URLs.
-# Free hosting (Render) puts idle apps to sleep, so the first request can take up to a minute: the timeout is long
+# Checked by .github/workflows/uptime.yml every 30 minutes.
+# The two GitHub Pages sites are live. The three apps below are commented out until they are deployed
+# (Render and Streamlit Community Cloud need accounts): when one goes live, remove the leading "#" on its lines.
+# Free hosting puts idle apps to sleep, so the first request can take up to a minute: the timeout is long
 # and "slow" is only reported above 45 seconds.
 urls:
   - name: deep-beacon
-    url: https://OWNER.github.io/deep-beacon/
+    url: https://magongo1816-cpu.github.io/deep-beacon/
   - name: shopfront-kit
-    url: https://OWNER.github.io/shopfront-kit/
-  - name: careslot-clinic
-    url: https://careslot-clinic.onrender.com/healthz
-    timeout: 90
-    slow_ms: 45000
-  - name: fleetdesk-car-rental
-    url: https://fleetdesk-car-rental.onrender.com/api/health
-    timeout: 90
-    slow_ms: 45000
-  - name: retail-customer-insights
-    url: https://retail-customer-insights.streamlit.app
-    timeout: 90
-    slow_ms: 45000
+    url: https://magongo1816-cpu.github.io/shopfront-kit/
+  # - name: careslot-clinic
+  #   url: https://careslot-clinic.onrender.com/healthz
+  #   timeout: 90
+  #   slow_ms: 45000
+  # - name: fleetdesk-car-rental
+  #   url: https://fleetdesk-car-rental.onrender.com/api/health
+  #   timeout: 90
+  #   slow_ms: 45000
+  # - name: retail-customer-insights
+  #   url: https://retail-customer-insights.streamlit.app
+  #   timeout: 90
+  #   slow_ms: 45000

@@ -11,7 +11,7 @@ Works on the always-free VM shapes that cloud providers offer (for example Oracl
 sudo apt-get update && sudo apt-get install -y python3-venv git
 sudo useradd --system --create-home --shell /usr/sbin/nologin healthmon
 sudo python3 -m venv /opt/healthmon/venv
-git clone https://github.com/OWNER/server-health-monitor.git /tmp/shm
+git clone https://github.com/magongo1816-cpu/server-health-monitor.git /tmp/shm
 sudo /opt/healthmon/venv/bin/pip install /tmp/shm
 
 sudo mkdir -p /etc/healthmon /var/log/healthmon
@@ -52,7 +52,7 @@ Inside a container, CPU, memory and disk describe the container's view unless yo
 
 ## 3. Scheduled checks from GitHub Actions (no server at all)
 
-`.github/workflows/uptime.yml` runs every 30 minutes on GitHub's free runners, pings the URLs in `examples/uptime.yml` and fails if any is down, which makes GitHub email you. It only checks that sites answer, not CPU or disk of a machine you own. Replace `OWNER` and the app names in the file with your real URLs; until then the job skips itself. GitHub may delay or skip scheduled runs when it is busy, and it pauses them in repositories with no activity for 60 days, so treat it as a simple safety net rather than a guarantee.
+`.github/workflows/uptime.yml` runs every 30 minutes on GitHub's free runners, pings the URLs in `examples/uptime.yml` and fails if any is down, which makes GitHub email you. It only checks that sites answer, not CPU or disk of a machine you own. The two GitHub Pages sites are checked now; the Render and Streamlit entries are commented out until those apps are deployed. GitHub may delay or skip scheduled runs when it is busy, and it pauses them in repositories with no activity for 60 days, so treat it as a simple safety net rather than a guarantee.
 
 ## Getting alerts somewhere other than the console
 

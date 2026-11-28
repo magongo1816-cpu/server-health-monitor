@@ -1,6 +1,6 @@
 # Server Health Monitor
 
-**Live demo:** it is a command line tool, so the demo is the [sample output](#sample-output) below and the scheduled [Uptime check](.github/workflows/uptime.yml) runs in this repo's Actions tab (it skips itself until the `OWNER` placeholders in `examples/uptime.yml` are replaced with real URLs).
+**Live demo:** it is a command line tool, so the demo is the [sample output](#sample-output) below and the scheduled [Uptime check](.github/workflows/uptime.yml) runs in this repo's Actions tab.
 
 ## The problem it solves
 
@@ -84,7 +84,7 @@ docker run --rm healthmon --only memory,disk
 
 ## Scheduled uptime check
 
-[`.github/workflows/uptime.yml`](.github/workflows/uptime.yml) pings the live demo sites of my other projects every 30 minutes using this very tool, and fails (so GitHub emails me) if one is down. The URLs are in [examples/uptime.yml](examples/uptime.yml); it skips itself until the `OWNER` placeholders are replaced with real addresses.
+[`.github/workflows/uptime.yml`](.github/workflows/uptime.yml) pings the live demo sites of my other projects every 30 minutes using this very tool, and fails (so GitHub emails me) if one is down. The URLs are in [examples/uptime.yml](examples/uptime.yml). The two GitHub Pages sites are checked now; the Render and Streamlit apps are commented out until they are deployed.
 
 ## Tests
 
@@ -140,6 +140,6 @@ MIT, see [LICENSE](LICENSE).
 
 Built by Nkosingimele Magongo, a software engineering graduate based in South Africa, as part of my portfolio.
 
-- GitHub: https://github.com/OWNER
+- GitHub: https://github.com/magongo1816-cpu
 - LinkedIn: https://www.linkedin.com/in/nkosingimele-magongo-947272266/
 - More about the project history: [CHANGELOG.md](CHANGELOG.md) and what I would build next: [docs/ROADMAP.md](docs/ROADMAP.md)
