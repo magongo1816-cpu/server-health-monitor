@@ -1,0 +1,41 @@
+name: Uptime check
+
+# Pings the live demo sites every 30 minutes and fails (GitHub emails you) if one is down.
+# Edit examples/uptime.yml with your real URLs. While it still contains OWNER the job is skipped.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look for placeholder URLs
+        id: placeholders
+        run: |
+          if grep -q OWNER examples/uptime.yml; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::examples/uptime.yml still has OWNER placeholders; skipping."
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.placeholders.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+      - name: Install
+        if: steps.placeholders.outputs.skip != 'true'
+        run: pip install .
+      - name: Ping the sites
+        if: steps.placeholders.outputs.skip != 'true'
+        run: healthmon -c examples/uptime.yml --only url --json uptime.jsonl --csv uptime.csv
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.placeholders.outputs.skip != 'true'
+        with:
+          name: uptime-log
+          path: |
+            uptime.jsonl
+            uptime.csv

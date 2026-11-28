@@ -1,0 +1,17 @@
+# systemd unit: copy to /etc/systemd/system/healthmon.service, then
+#   sudo systemctl daemon-reload && sudo systemctl enable --now healthmon
+[Unit]
+Description=Server health monitor
+After=network-online.target
+
+[Service]
+User=healthmon
+ExecStart=/opt/healthmon/venv/bin/healthmon -c /etc/healthmon/config.yml --json /var/log/healthmon/health.jsonl --csv /var/log/healthmon/health.csv --watch 60 -q
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/log/healthmon
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

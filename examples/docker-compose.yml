@@ -1,0 +1,12 @@
+# Run the monitor every minute on a server, logging to ./logs and watching the services on this machine.
+# docker compose -f examples/docker-compose.yml up -d
+services:
+  healthmon:
+    build: ..
+    restart: unless-stopped
+    network_mode: host          # so 127.0.0.1 ports mean the host's ports (Linux)
+    pid: host                   # CPU, memory and disk then describe the host, not the container
+    volumes:
+      - ./logs:/data
+      - ./config.example.yml:/config/config.yml:ro
+    command: ["-c", "/config/config.yml", "--json", "/data/health.jsonl", "--csv", "/data/health.csv", "--watch", "60"]
