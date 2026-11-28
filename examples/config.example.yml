@@ -1,0 +1,27 @@
+# Copy to config.yml and change the values. Every key is optional.
+thresholds:          # percent used
+  cpu_warn: 80
+  cpu_crit: 95
+  memory_warn: 80
+  memory_crit: 95
+  disk_warn: 80
+  disk_crit: 90
+
+cpu_sample_seconds: 1      # how long to measure CPU for
+
+disk_paths:
+  - /
+  # - /var/lib/postgresql
+
+ports:               # is this service accepting connections?
+  - name: ssh
+    host: 127.0.0.1
+    port: 22
+  # - { name: postgres, host: db.internal, port: 5432, timeout: 2 }
+
+urls:                # does this page answer with the right status, quickly enough?
+  - name: example
+    url: https://example.com
+    expect_status: 200
+    slow_ms: 2000
+  # - https://my-site.example/health
