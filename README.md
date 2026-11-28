@@ -1,5 +1,7 @@
 # Server Health Monitor
 
+**Live demo:** it is a command line tool, so the demo is the [sample output](#sample-output) below and the scheduled [Uptime check](.github/workflows/uptime.yml) runs in this repo's Actions tab (it skips itself until the `OWNER` placeholders in `examples/uptime.yml` are replaced with real URLs).
+
 ## The problem it solves
 
 When a small server or a hosted app quietly runs out of disk, memory or a crashed service, the first person to notice is usually a customer. Full monitoring stacks fix that but take an afternoon to set up and a server of their own to run. `healthmon` is the small version: one command that checks CPU, memory and disk, whether service ports accept connections, and whether URLs answer with the right status fast enough. It prints clear alerts, keeps JSON and CSV logs for later, and its exit code works in cron jobs, systemd, CI and shell scripts.
@@ -118,6 +120,14 @@ Dockerfile
 - Checks run one after another, so many slow URLs make a long run.
 - It shows what the machine it runs on sees; it is not a replacement for a full monitoring system.
 
+## Demo logins and data
+
+There are no logins. The sample output above comes from a local test server on the author's machine, and the tests use made-up services only. Nothing in the repo contains credentials; the config files hold host names and thresholds, not secrets.
+
+## How I would scale this
+
+One `healthmon` process watches one machine, which is the right size for a handful of servers. For a fleet I would keep the same checks but run them as small agents that push their results to a central collector, store the results in a time-series database such as Prometheus and show them in Grafana. Alerts would need state so a problem is announced once and again when it clears, grouped by service, and routed to email, Slack or an on-call tool. Checks would run concurrently so many slow URLs do not delay the rest, and configuration would come from one place instead of a file per machine.
+
 ## Tech
 
 Python, psutil, PyYAML, pytest, Ruff, Bandit, Docker, systemd, GitHub Actions.
@@ -125,3 +135,11 @@ Python, psutil, PyYAML, pytest, Ruff, Bandit, Docker, systemd, GitHub Actions.
 ## Licence
 
 MIT, see [LICENSE](LICENSE).
+
+## About
+
+Built by Nkosingimele Magongo, a software engineering graduate based in South Africa, as part of my portfolio.
+
+- GitHub: https://github.com/OWNER
+- LinkedIn: https://www.linkedin.com/in/nkosingimele-magongo-947272266/
+- More about the project history: [CHANGELOG.md](CHANGELOG.md) and what I would build next: [docs/ROADMAP.md](docs/ROADMAP.md)
